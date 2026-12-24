@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#100b0d" />
+  <meta name="description" content="Kartu ucapan ulang tahun tema Bioskop Mini untuk Sayang" />
+  <title>Now Showing: Sayang at 22 · Cinema Edition</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Playfair+Display:ital,wght@0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================================
+       TEMA 3: BIOSKOP MINI / TIKET FILM ("NOW SHOWING: SAYANG AT 22")
+       Mobile-first responsive (320px - Desktop), anti-terpotong, 100% standalone
+       ========================================================================= */
+    :root {
+      --bg-cinema: #100b0e;
+      --bg-velvet: #1d1218;
+      --bg-ticket: #fbf3e4;
+      --ink: #faf4ec;
+      --ink-soft: #d5c7c2;
+      --ink-muted: #98868a;
+      --ink-dark: #23181a;
+
+      --crimson: #b22c44;
+      --gold: #e7c27d;
+      --border: rgba(231, 194, 125, 0.24);
+
+      --font-title: "Cinzel", Georgia, serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --r-sm: 12px;
+      --r-md: 18px;
+      --r-lg: 24px;
+      --r-pill: 999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-cinema);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(178, 44, 68, 0.24), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 50% 45%, rgba(231, 194, 125, 0.08), transparent 65%),
+        linear-gradient(180deg, #100b0e 0%, #191015 50%, #0d080b 100%);
+      color: var(--ink);
+      overflow-x: clip;
+      line-height: 1.68;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    body.lock-scroll { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    button, textarea { font: inherit; color: inherit; }
+
+    /* =========================================================================
+       DEKORASI TEPI BIOSKOP (PITA FILM, TIRAI TEPI, TIKET, POPCORN, REEL, SODA)
+       ========================================================================= */
+    .cinema-bg-decor {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* Sinar Proyektor Bioskop Halus dari Atas */
+    .projector-beam {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      width: min(92vw, 720px);
+      height: 360px;
+      transform: translateX(-50%);
+      background: conic-gradient(
+        from 162deg at 50% 0%,
+        transparent 0deg,
+        rgba(231, 194, 125, 0.11) 14deg,
+        rgba(255, 240, 200, 0.15) 18deg,
+        rgba(231, 194, 125, 0.11) 22deg,
+        transparent 36deg
+      );
+      filter: blur(8px);
+    }
+
+    /* Tirai Beludru Merah Tipis di Tepi Kiri & Kanan */
+    .edge-curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: clamp(14px, 5vw, 66px);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(76, 12, 24, 0.72) 0px,
+          rgba(134, 24, 46, 0.62) 14px,
+          rgba(54, 8, 16, 0.78) 28px
+        );
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.65);
+    }
+    .edge-curtain--left { left: 0; }
+    .edge-curtain--right { right: 0; }
+
+    /* Lubang Pita Film 35mm Vertikal di Tepi */
+    .edge-filmstrip {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          transparent 0px,
+          transparent 8px,
+          rgba(231, 194, 125, 0.24) 8px,
+          rgba(231, 194, 125, 0.24) 18px,
+          transparent 18px,
+          transparent 26px
+        );
+    }
+    .edge-filmstrip--left { left: clamp(16px, 5.4vw, 72px); }
+    .edge-filmstrip--right { right: clamp(16px, 5.4vw, 72px); }
+
+    /* Elemen Bioskop Melayang di Tepi Kiri & Kanan */
+    .edge-prop {
+      position: absolute;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
+      opacity: 0.76;
+    }
+
+    .edge-reel {
+      top: 7%;
+      left: clamp(18px, 3vw, 54px);
+      width: clamp(54px, 8vw, 94px);
+      animation: reelSpin 18s linear infinite;
+    }
+    @keyframes reelSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .edge-ticket {
+      top: 10%;
+      right: clamp(14px, 3vw, 48px);
+      width: clamp(66px, 9.5vw, 114px);
+      animation: propFloatA 6s ease-in-out infinite;
+    }
+
+    .edge-glasses {
+      top: 46%;
+      left: clamp(12px, 2.5vw, 44px);
+      width: clamp(60px, 8.5vw, 102px);
+      animation: propFloatB 7s ease-in-out infinite;
+    }
+
+    .edge-soda {
+      top: 44%;
+      right: clamp(14px, 3vw, 52px);
+      width: clamp(46px, 6.8vw, 78px);
+      animation: propFloatA 6.4s ease-in-out -1.5s infinite;
+    }
+
+    .edge-popcorn {
+      bottom: 9%;
+      left: clamp(14px, 3vw, 50px);
+      width: clamp(54px, 8vw, 92px);
+      animation: propFloatB 5.8s ease-in-out -1s infinite;
+    }
+
+    .edge-star {
+      bottom: 12%;
+      right: clamp(16px, 3vw, 54px);
+      width: clamp(52px, 7.2vw, 84px);
+      animation: propFloatA 7.2s ease-in-out -2s infinite;
+    }
+
+    @keyframes propFloatA {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+    @keyframes propFloatB {
+      0%, 100% { transform: translateY(0) rotate(6deg); }
+      50% { transform: translateY(-9px) rotate(-5deg); }
+    }
+
+    /* Di layar HP kecil, perkecil & redam sedikit tepi agar konten 100% jelas tanpa tertabrak */
+    @media (max-width: 960px) {
+      .edge-prop { opacity: 0.32; }
+      .edge-filmstrip { opacity: 0.45; }
+      .edge-glasses,
+      .edge-soda { display: none; }
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4.5vw, 28px);
+    }
+
+    .section { padding-block: clamp(34px, 7vw, 58px); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .reveal.is-in { opacity: 1; transform: translateY(0); }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 24px;
+      border-radius: var(--r-pill);
+      border: none;
+      background: linear-gradient(135deg, #f3d79e, #d9ab5c);
+      color: #201315;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s var(--ease-out);
+    }
+    .btn-gold:hover { transform: translateY(-2px); }
+    .btn-gold:active { transform: scale(0.97); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: rgba(231, 194, 125, 0.08);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       LAYAR TIKET BIOSKOP PEMBUKA (SOBEK TIKET UNTUK MASUK STUDIO)
+       ========================================================================= */
+    .ticket-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(12, 8, 10, 0.94);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.6s var(--ease-out), visibility 0.6s var(--ease-out);
+    }
+    .ticket-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .cinema-ticket {
+      width: min(100%, 390px);
+      border-radius: 18px;
+      background: var(--bg-ticket);
+      color: var(--ink-dark);
+      overflow: hidden;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.7);
+      transition: transform 0.5s var(--ease-out);
+    }
+    .ticket-screen.is-tearing .cinema-ticket { transform: scale(0.95) translateY(-10px); }
+
+    .ticket-top {
+      background: var(--crimson);
+      color: #fff6ec;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .ticket-body {
+      padding: 24px 22px 20px;
+      text-align: center;
+    }
+
+    .ticket-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .ticket-title {
+      font-family: var(--font-title);
+      font-size: clamp(1.5rem, 6.4vw, 1.95rem);
+      line-height: 1.2;
+      color: var(--ink-dark);
+      margin-bottom: 12px;
+    }
+
+    .ticket-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px 0;
+      margin: 12px 0 18px;
+      border-top: 1px dashed rgba(35, 24, 26, 0.22);
+      border-bottom: 1px dashed rgba(35, 24, 26, 0.22);
+      font-size: 0.74rem;
+    }
+
+    .ticket-meta-grid span { display: block; font-size: 0.64rem; text-transform: uppercase; color: #7c676a; letter-spacing: 0.08em; }
+    .ticket-meta-grid strong { font-size: 0.86rem; color: var(--ink-dark); }
+
+    .ticket-stub {
+      padding: 16px 20px 22px;
+      background: #f2e5cf;
+      border-top: 2px dashed rgba(35, 24, 26, 0.22);
+      text-align: center;
+    }
+
+    /* =========================================================================
+       LAYAR BIOSKOP UTAMA (POSTER FILM + SCENE STRIP)
+       ========================================================================= */
+    .marquee {
+      margin-top: 24px;
+      padding: clamp(20px, 5vw, 32px) clamp(16px, 4vw, 28px);
+      border-radius: var(--r-lg);
+      background: linear-gradient(160deg, #27151d, #170d12);
+      border: 2px solid rgba(231, 194, 125, 0.45);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .marquee-lights {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .marquee-lights span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(231, 194, 125, 0.9);
+    }
+
+    .marquee-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .marquee-title {
+      font-family: var(--font-title);
+      font-size: clamp(1.9rem, 7.6vw, 3.2rem);
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .marquee-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1rem, 3.8vw, 1.2rem);
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    /* Layar Bioskop Widescreen Video Player (Support Video Landscape & Portrait tanpa kepotong) */
+    .screen-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #070406;
+      border: 1.5px solid rgba(231, 194, 125, 0.36);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7);
+    }
+
+    .screen-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #070406;
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+
+    .video-empty-state {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(178, 44, 68, 0.24), transparent 65%),
+        #0b0609;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .screen-frame.is-missing-video .video-empty-state {
+      display: flex;
+    }
+
+    .screen-frame.is-missing-video video {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .video-empty-badge {
+      padding: 4px 12px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: rgba(231, 194, 125, 0.1);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .video-empty-hint {
+      font-size: 0.8rem;
+      max-width: 300px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .screen-subtitle {
+      margin-top: 10px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(10, 6, 8, 0.72);
+      border: 1px solid rgba(231, 194, 125, 0.2);
+      color: #fff6d9;
+      font-size: clamp(0.78rem, 3vw, 0.9rem);
+      line-height: 1.48;
+    }
+
+    .screen-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* =========================================================================
+       FILM STRIP SCENE GALLERY (POTRET SAYANG + MOMEN BERSAMA)
+       ========================================================================= */
+    .section-header { text-align: center; margin-bottom: 22px; }
+    .section-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .section-title { font-family: var(--font-title); font-size: clamp(1.5rem, 6vw, 2.2rem); color: var(--ink); margin-bottom: 8px; }
+    .section-desc { font-size: 0.88rem; color: var(--ink-soft); max-width: 430px; margin: 0 auto; }
+
+    .reel-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      margin-top: 14px;
+    }
+
+    .reel-tab {
+      padding: 8px 16px;
+      border-radius: var(--r-pill);
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .reel-tab.is-active { background: var(--gold); color: #201315; }
+
+    .scene-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 16px;
+      padding: 12px 16px 20px;
+      margin-inline: calc(clamp(16px, 4.5vw, 28px) * -1);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .scene-track::-webkit-scrollbar { display: none; }
+
+    .scene-card {
+      flex: 0 0 min(80vw, 280px);
+      scroll-snap-align: center;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      border-radius: 14px;
+      background: #1b1116;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .scene-photo {
+      width: 100%;
+      aspect-ratio: 4 / 4.6;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #0b0709;
+      margin-bottom: 10px;
+    }
+    .scene-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+
+    .scene-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+    .scene-title { font-family: var(--font-serif); font-size: 1.12rem; color: var(--ink); margin-bottom: 4px; }
+    .scene-sub { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.5; }
+
+    .dots { display: flex; justify-content: center; gap: 7px; margin-top: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: var(--r-pill); border: none; background: rgba(231, 194, 125, 0.28); padding: 0; cursor: pointer; transition: width 0.25s ease; }
+    .dot.is-active { width: 22px; background: var(--gold); }
+
+    @media (min-width: 720px) {
+      .scene-track {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 18px;
+        overflow: visible;
+        padding: 8px 0 0;
+        margin-inline: 0;
+      }
+      .scene-card { flex: unset; grid-column: span 2; }
+      .scene-card:nth-child(4) { grid-column: 2 / span 2; }
+      .scene-card:nth-child(5) { grid-column: 4 / span 2; }
+      .dots { display: none; }
+    }
+
+    /* =========================================================================
+       SURAT SUTRADARA (DIRECTOR'S NOTE) & END CREDITS + MAKE A WISH
+       ========================================================================= */
+    .director-card {
+      padding: clamp(24px, 5.5vw, 42px);
+      border-radius: var(--r-lg);
+      background: var(--bg-ticket);
+      color: var(--ink-dark);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+    }
+
+    .director-sal { font-family: var(--font-serif); font-style: italic; font-size: 1.48rem; color: var(--crimson); margin-bottom: 16px; }
+    .director-body { display: flex; flex-direction: column; gap: 15px; font-size: 0.95rem; color: #352527; line-height: 1.84; }
+
+    .credits-box {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(35, 24, 26, 0.24);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+    .credits-box span { display: block; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7e6468; }
+    .credits-box strong { font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink-dark); }
+
+    .wish-card {
+      padding: clamp(24px, 5.5vw, 38px);
+      border-radius: var(--r-lg);
+      background: var(--bg-velvet);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .wish-textarea {
+      width: 100%;
+      min-height: 118px;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--border);
+      background: rgba(10, 6, 8, 0.65);
+      color: var(--ink);
+      font-size: 0.94rem;
+      line-height: 1.68;
+      resize: vertical;
+      outline: none;
+    }
+    .wish-textarea:focus { border-color: var(--gold); }
+
+    .wish-error { min-height: 20px; margin-top: 6px; font-size: 0.8rem; color: #ff8e9e; opacity: 0; }
+    .wish-error.is-visible { opacity: 1; }
+
+    .wish-done { display: none; margin-top: 16px; padding: 20px 16px; border-radius: var(--r-md); background: rgba(231, 194, 125, 0.1); border: 1px dashed var(--border); }
+    .wish-done.is-visible { display: block; }
+    .wish-done h3 { font-family: var(--font-serif); font-size: 1.45rem; color: var(--gold); margin-bottom: 8px; }
+    .wish-done p { font-style: italic; font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 16px; white-space: pre-line; }
+    .wish-done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    .footer { text-align: center; padding: 24px 12px 4px; font-size: 0.78rem; color: var(--ink-muted); }
+
+    .music-fab {
+      position: fixed;
+      right: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      max-width: calc(100vw - 28px);
+      padding: 8px 14px 8px 9px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: rgba(29, 18, 24, 0.94);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+    .music-fab-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: #201315; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .music-fab-info { display: flex; flex-direction: column; text-align: left; overflow: hidden; }
+    .music-fab-status { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+    .music-fab-title { font-size: 0.74rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+
+    /* Lightbox Mobile-Safe */
+    .lightbox { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(8, 5, 7, 0.9); opacity: 0; visibility: hidden; transition: opacity 0.24s ease, visibility 0.24s ease; }
+    .lightbox.is-open { opacity: 1; visibility: visible; }
+    .lightbox-dialog { width: min(100%, 420px); max-height: 92dvh; overflow-y: auto; border-radius: var(--r-lg); background: #1d1218; border: 1px solid var(--border); padding: 12px 14px 16px; }
+    .lightbox-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .lightbox-count { font-size: 0.76rem; color: var(--gold); }
+    .lightbox-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--ink); cursor: pointer; }
+    .lightbox-stage { overflow: hidden; border-radius: 12px; }
+    .lightbox-imgwrap { width: 100%; aspect-ratio: 4 / 4.6; max-height: 52dvh; border-radius: 12px; overflow: hidden; background: #0c070a; touch-action: pan-y; transition: transform 0.28s var(--ease-out), opacity 0.22s ease; }
+    .lightbox-imgwrap.is-dragging { transition: none; }
+    .lightbox-imgwrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .lightbox-caption { padding: 12px 4px 4px; text-align: center; }
+    .lightbox-meta { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+    .lightbox-title { font-family: var(--font-serif); font-size: 1.25rem; margin: 3px 0; }
+    .lightbox-desc { font-size: 0.85rem; color: var(--ink-soft); }
+    .lightbox-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .lightbox-navbtn { flex: 1; padding: 8px 12px; border-radius: var(--r-pill); border: 1px solid var(--border); background: transparent; color: var(--ink); font-size: 0.8rem; cursor: pointer; }
+
+    /* Elemen Tambahan Tema Bioskop: Kursi Merah, Popcorn, Clapperboard & Kacamata 3D */
+    .cinema-seats {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 0 8px;
+    }
+    .cinema-seats span {
+      flex: 1;
+      max-width: 44px;
+      height: 18px;
+      border-radius: 10px 10px 3px 3px;
+      background: linear-gradient(180deg, #a6253c, #5f1120);
+      border-top: 2px solid rgba(255, 196, 206, 0.3);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .cinema-props {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(231, 194, 125, 0.22);
+    }
+
+    .prop-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(231, 194, 125, 0.22);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--ink-soft);
+      font-size: 0.7rem;
+      font-weight: 600;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .prop-btn:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .prop-btn:active { transform: scale(0.95); }
+
+    .clap-top { transform-origin: 12px 24px; transition: transform 0.22s ease; }
+    .prop-btn.is-clapping .clap-top { transform: rotate(-16deg); }
+
+    .props-toast {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--gold);
+      min-height: 22px;
+    }
+
+    /* =========================================================================
+       ANIMASI TYPEWRITER KARTU UCAPAN
+       ========================================================================= */
+    .director-card {
+      --tw-accent: #7a1f2b;
+      --tw-border: rgba(122, 31, 43, 0.3);
+      --tw-bg: rgba(122, 31, 43, 0.07);
+      --tw-muted: #7a6063;
+    }
+    .tw-pending { display: none !important; }
+    .tw-typing::after {
+      content: "";
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      margin-left: 3px;
+      vertical-align: -0.14em;
+      background-color: var(--tw-accent, currentColor);
+      animation: twCursorBlink 0.72s steps(1) infinite;
+    }
+    @keyframes twCursorBlink {
+      0%, 50% { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+    .tw-closing-hidden { opacity: 0 !important; transform: translateY(8px); pointer-events: none; }
+    .tw-closing-reveal { transition: opacity 0.65s ease, transform 0.65s ease; }
+    .tw-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--tw-border, rgba(128, 128, 128, 0.28));
+    }
+    .tw-status { font-size: 0.74rem; letter-spacing: 0.04em; color: var(--tw-muted, currentColor); opacity: 0.85; }
+    .tw-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--tw-border, rgba(128, 128, 128, 0.35));
+      background: var(--tw-bg, rgba(128, 128, 128, 0.08));
+      color: var(--tw-accent, currentColor);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+    .tw-btn:hover { transform: translateY(-1px); }
+  </style>
+</head>
+<body class="lock-scroll">
+  <audio id="bgMusic" loop preload="auto">
+    <source src="lagu.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ELEMEN DEKORASI TEPI BIOSKOP (TIRAI, PITA FILM, ROLL FILM, TIKET, POPCORN, SODA, KACAMATA 3D & BINTANG) -->
+  <div class="cinema-bg-decor" aria-hidden="true">
+    <div class="projector-beam"></div>
+    <div class="edge-curtain edge-curtain--left"></div>
+    <div class="edge-curtain edge-curtain--right"></div>
+    <div class="edge-filmstrip edge-filmstrip--left"></div>
+    <div class="edge-filmstrip edge-filmstrip--right"></div>
+
+    <!-- Kiri Atas: Gulungan Film 35mm Berputar -->
+    <svg class="edge-prop edge-reel" viewBox="0 0 96 96">
+      <circle cx="48" cy="48" r="44" fill="#22171c" stroke="#e7c27d" stroke-width="3" />
+      <circle cx="48" cy="48" r="36" fill="none" stroke="rgba(231,194,125,0.35)" stroke-width="1.5" />
+      <circle cx="48" cy="22" r="9" fill="#100b0e" stroke="#e7c27d" stroke-width="1.5" />
+      <circle cx="48" cy="74" r="9" fill="#100b0e" stroke="#e7c27d" stroke-width="1.5" />
+      <circle cx="22" cy="48" r="9" fill="#100b0e" stroke="#e7c27d" stroke-width="1.5" />
+      <circle cx="74" cy="48" r="9" fill="#100b0e" stroke="#e7c27d" stroke-width="1.5" />
+      <circle cx="48" cy="48" r="9" fill="#e7c27d" />
+      <circle cx="48" cy="48" r="3.5" fill="#100b0e" />
+    </svg>
+
+    <!-- Kanan Atas: Tiket Bioskop Emas Vintage -->
+    <svg class="edge-prop edge-ticket" viewBox="0 0 124 68">
+      <path d="M8 10 H116 V26 A8 8 0 0 0 116 42 V58 H8 V42 A8 8 0 0 0 8 26 Z" fill="#f7e7c8" stroke="#d49e4f" stroke-width="2.5" />
+      <rect x="16" y="17" width="92" height="34" rx="3" fill="none" stroke="#b22c44" stroke-width="1.5" stroke-dasharray="4 3" />
+      <text x="62" y="32" fill="#b22c44" font-size="10" font-family="sans-serif" font-weight="800" text-anchor="middle">ADMIT ONE</text>
+      <text x="62" y="45" fill="#2b181c" font-size="9" font-family="sans-serif" font-weight="700" text-anchor="middle">SAYANG · 22</text>
+    </svg>
+
+    <!-- Kiri Tengah: Kacamata 3D Retro -->
+    <svg class="edge-prop edge-glasses" viewBox="0 0 96 52">
+      <rect x="6" y="12" width="84" height="30" rx="6" fill="#fff6e6" stroke="#d8b98a" stroke-width="2" />
+      <rect x="13" y="18" width="28" height="18" rx="3" fill="rgba(218, 46, 78, 0.88)" />
+      <rect x="55" y="18" width="28" height="18" rx="3" fill="rgba(48, 174, 224, 0.88)" />
+      <path d="M41 42 Q48 33 55 42" fill="#100b0e" />
+    </svg>
+
+    <!-- Kanan Tengah: Cup Soda Bioskop + Sedotan -->
+    <svg class="edge-prop edge-soda" viewBox="0 0 72 104">
+      <path d="M40 24 L46 6 L58 6" fill="none" stroke="#f05a6e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="12" y="24" width="48" height="9" rx="4" fill="#fff6e6" stroke="#d5b890" stroke-width="1.5" />
+      <path d="M16 33 L56 33 L50 94 L22 94 Z" fill="#b82942" stroke="#e7c27d" stroke-width="1.8" />
+      <rect x="20" y="50" width="32" height="22" rx="4" fill="#fff6e6" />
+      <text x="36" y="64" fill="#b82942" font-size="9" font-family="sans-serif" font-weight="800" text-anchor="middle">SODA</text>
+    </svg>
+
+    <!-- Kiri Bawah: Ember Popcorn -->
+    <svg class="edge-prop edge-popcorn" viewBox="0 0 76 86">
+      <circle cx="24" cy="24" r="10" fill="#fff4cf" />
+      <circle cx="38" cy="18" r="11" fill="#ffe093" />
+      <circle cx="52" cy="24" r="10" fill="#fff4cf" />
+      <circle cx="31" cy="30" r="9" fill="#ffd97d" />
+      <circle cx="46" cy="30" r="9" fill="#fff8e0" />
+      <path d="M14 32 L62 32 L54 78 L22 78 Z" fill="#fff8ef" stroke="#d9c6b0" stroke-width="1.8" />
+      <path d="M25 32 L28 78 M38 32 L38 78 M51 32 L48 78" stroke="#c62c46" stroke-width="7" />
+    </svg>
+
+    <!-- Kanan Bawah: Bintang Walk of Fame Sayang 22 -->
+    <svg class="edge-prop edge-star" viewBox="0 0 84 84">
+      <path d="M42 6 L51 29 L76 31 L57 47 L63 72 L42 58 L21 72 L27 47 L8 31 L33 29 Z" fill="#e7c27d" stroke="#b22c44" stroke-width="2.5" stroke-linejoin="round" />
+      <text x="42" y="46" fill="#231417" font-size="11" font-family="sans-serif" font-weight="800" text-anchor="middle">22</text>
+    </svg>
+  </div>
+
+  <!-- LAYAR TIKET PEMBUKA -->
+  <section id="ticketScreen" class="ticket-screen" aria-label="Tiket bioskop ulang tahun">
+    <div class="cinema-ticket">
+      <div class="ticket-top">
+        <span>ADMIT ONE · VIP</span>
+        <span>STUDIO 22</span>
+      </div>
+      <div class="ticket-body">
+        <p class="ticket-kicker">Special Premiere</p>
+        <h1 class="ticket-title">SAYANG AT 22</h1>
+        <p style="font-size:0.86rem; color:#5a4649;">Film pendek romantis tentang ulang tahun ke-22 Sayang, dipersembahkan oleh Pacar Kamu.</p>
+
+        <div class="ticket-meta-grid">
+          <div><span>Tanggal</span><strong>20 Jan</strong></div>
+          <div><span>Kursi</span><strong>Hati-01</strong></div>
+          <div><span>OST</span><strong>Love</strong></div>
+        </div>
+      </div>
+      <div class="ticket-stub">
+        <button type="button" id="enterCinemaBtn" class="btn-gold">Sobek Tiket &amp; Masuk Studio</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- MARQUEE & LAYAR BIOSKOP -->
+    <header class="container">
+      <div class="marquee">
+        <div class="marquee-lights" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="marquee-kicker">Now Showing · 20 Januari</p>
+        <h1 class="marquee-title">SAYANG: 22</h1>
+        <p class="marquee-sub">“Bintang utama paling manis di setiap babak ceritaku.”</p>
+
+        <div id="screenFrame" class="screen-frame">
+          <video id="screenVideo" controls playsinline preload="metadata">
+            <source src="video1.mp4" type="video/mp4" />
+          </video>
+          <div class="video-empty-state">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e7c27d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <polygon points="10 9 15 12 10 15 10 9" fill="#e7c27d"></polygon>
+            </svg>
+            <span id="missingVideoName" class="video-empty-badge">video1.mp4 · Maks. 03:00</span>
+            <p class="video-empty-hint">Taruh 1 file video bernama <strong>video1.mp4</strong> (durasi maksimal 3 menit) di folder yang sama dengan index-cinema.html.</p>
+          </div>
+        </div>
+        <p id="screenSubtitle" class="screen-subtitle">Film Utama (Maks. 03:00) — “Momen spesial ulang tahun ke-22 untuk Sayang.”</p>
+
+        <!-- Barisan Kursi Beludru Merah Bioskop -->
+        <div class="cinema-seats" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Props Bioskop Interaktif: Popcorn, Clapperboard & Kacamata 3D -->
+        <div class="cinema-props">
+          <button type="button" id="popcornBtn" class="prop-btn" aria-label="Ambil popcorn bioskop">
+            <svg width="52" height="54" viewBox="0 0 64 68" aria-hidden="true">
+              <circle cx="22" cy="18" r="8" fill="#fff4cf" />
+              <circle cx="32" cy="14" r="9" fill="#ffe49e" />
+              <circle cx="43" cy="19" r="8" fill="#fff4cf" />
+              <circle cx="27" cy="23" r="7" fill="#ffd97d" />
+              <circle cx="38" cy="24" r="7" fill="#fff8e0" />
+              <path d="M14 24 L50 24 L45 62 L19 62 Z" fill="#fff8ef" stroke="#d9c6b0" stroke-width="1.5" />
+              <path d="M22 24 L24 62 M32 24 L32 62 M42 24 L40 62" stroke="#c62c46" stroke-width="6" />
+            </svg>
+            <span>Popcorn Manis</span>
+          </button>
+
+          <button type="button" id="clapBtn" class="prop-btn" aria-label="Ketuk clapperboard untuk putar atau ulang video">
+            <svg width="56" height="54" viewBox="0 0 72 66" aria-hidden="true">
+              <g class="clap-top">
+                <rect x="10" y="10" width="52" height="13" rx="2" fill="#231c20" stroke="#e7c27d" stroke-width="1.5" />
+                <path d="M18 10 L14 23 M32 10 L28 23 M46 10 L42 23 M58 10 L54 23" stroke="#fff6e6" stroke-width="5" />
+              </g>
+              <rect x="10" y="25" width="52" height="34" rx="4" fill="#181216" stroke="#e7c27d" stroke-width="1.5" />
+              <line x1="16" y1="36" x2="56" y2="36" stroke="rgba(255,246,230,0.4)" stroke-width="1.5" />
+              <text x="36" y="51" fill="#e7c27d" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle">TAKE 22</text>
+            </svg>
+            <span>Clap &amp; Putar Film</span>
+          </button>
+
+          <button type="button" id="sodaBtn" class="prop-btn" aria-label="Pesan minuman soda bioskop">
+            <svg width="46" height="54" viewBox="0 0 64 78" aria-hidden="true">
+              <path d="M36 20 L41 6 L52 6" fill="none" stroke="#ff6b7d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="12" y="20" width="40" height="8" rx="4" fill="#fff6e6" stroke="#d5b890" stroke-width="1.5" />
+              <path d="M16 28 L48 28 L43 72 L21 72 Z" fill="#b82942" stroke="#e7c27d" stroke-width="1.5" />
+              <rect x="20" y="42" width="24" height="16" rx="3" fill="#fff6e6" />
+              <text x="32" y="53" fill="#b82942" font-size="7.5" font-family="sans-serif" font-weight="800" text-anchor="middle">22</text>
+            </svg>
+            <span>Soda Dingin</span>
+          </button>
+
+          <div class="prop-btn" style="cursor:default;" aria-hidden="true">
+            <svg width="56" height="54" viewBox="0 0 72 64">
+              <!-- Kacamata 3D Retro -->
+              <rect x="6" y="24" width="60" height="24" rx="5" fill="#fff7ea" stroke="#d4c0a4" stroke-width="2" />
+              <rect x="11" y="29" width="21" height="14" rx="2" fill="rgba(220, 52, 84, 0.85)" />
+              <rect x="40" y="29" width="21" height="14" rx="2" fill="rgba(54, 178, 224, 0.85)" />
+              <path d="M32 48 Q36 41 40 48" fill="#170d12" />
+            </svg>
+            <span>3D VIP Pass</span>
+          </div>
+        </div>
+        <p id="propsToast" class="props-toast" aria-live="polite"></p>
+      </div>
+    </header>
+
+    <!-- FILM STRIP GALLERY -->
+    <section class="section container">
+      <div class="section-header reveal">
+        <p class="section-kicker">Selected Scenes</p>
+        <h2 class="section-title">Roll Film Kenangan</h2>
+        <p class="section-desc">Pilih roll film di bawah lalu ketuk foto untuk layar penuh.</p>
+        <div class="reel-tabs" role="tablist">
+          <button type="button" class="reel-tab is-active" data-tab="personal" role="tab" aria-selected="true">Roll 1 · Potret Sayang</button>
+          <button type="button" class="reel-tab" data-tab="together" role="tab" aria-selected="false">Roll 2 · Momen Bersama</button>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div id="sceneTrack" class="scene-track" role="region" aria-label="Galeri adegan film"></div>
+        <div id="sceneDots" class="dots"></div>
+      </div>
+    </section>
+
+    <!-- SURAT SUTRADARA & END CREDITS -->
+    <section class="section container">
+      <article class="director-card reveal">
+        <h2 class="director-sal">Catatan Sutradara untuk Sayang,</h2>
+        <div class="director-body">
+          <p>Selamat ulang tahun yang ke-22, Sayang. Kalau hidup ini adalah sebuah film panjang, maka babak-babak yang ada kamu di dalamnya adalah bagian yang paling ingin kuputar berulang kali.</p>
+          <p>Terima kasih sudah menjadi pemeran utama yang begitu hangat, tulus, dan membawa banyak tawa di hari-hari yang sederhana. Kamu membuat setiap momen biasa terasa seperti adegan yang patut dirayakan.</p>
+          <p>Di musim ke-22 ini, semoga setiap adegan barumu penuh kemudahan, kesehatan, senyum lebar, dan kebahagiaan yang tidak pernah habis.</p>
+        </div>
+
+        <div class="credits-box">
+          <div><span>Starring</span><strong>Sayang</strong></div>
+          <div><span>Written By</span><strong>Pacar Kamu</strong></div>
+          <div><span>Soundtrack</span><strong>I Think They Call This Love</strong></div>
+          <div><span>Release</span><strong>20 Januari · Vol. 22</strong></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- POST-CREDIT SCENE: MAKE A WISH -->
+    <section class="section container">
+      <div class="wish-card reveal">
+        <p class="section-kicker">Post-Credit Scene</p>
+        <h2 class="section-title">Tulis Wish untuk Season 22</h2>
+        <p class="section-desc">Tuliskan harapan terbaikmu, lalu kirimkan ke WhatsApp Pacar Kamu.</p>
+
+        <form id="wishForm" novalidate>
+          <textarea id="wishInput" class="wish-textarea" placeholder="Tulis harapan ulang tahunmu di sini..." maxlength="800"></textarea>
+          <p id="wishError" class="wish-error" role="alert">Tulis sedikit harapanmu dulu ya.</p>
+          <button type="submit" class="btn-gold" style="margin-top:6px;">Kirim Wish</button>
+        </form>
+
+        <div id="wishDone" class="wish-done" aria-live="polite">
+          <h3>Semoga semua harapanmu terwujud</h3>
+          <p id="wishDoneQuote"></p>
+          <div class="wish-done-actions">
+            <a id="waWishLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold">Kirim ke WhatsApp Pacar Kamu</a>
+            <button type="button" id="editWishBtn" class="btn-outline">Tulis Ulang</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">Now Showing · Sayang at 22 · Directed with love by Pacar Kamu</footer>
+    </section>
+  </main>
+
+  <button type="button" id="musicFab" class="music-fab" aria-label="Putar atau jeda OST" aria-pressed="false">
+    <span id="musicFabDot" class="music-fab-dot" aria-hidden="true">▶</span>
+    <span class="music-fab-info">
+      <span id="musicFabStatus" class="music-fab-status">OST Dijeda</span>
+      <span class="music-fab-title">I Think They Call This Love</span>
+    </span>
+  </button>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau adegan">
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span id="lbCount" class="lightbox-count">1 / 5</span>
+        <button type="button" id="lbClose" class="lightbox-close" aria-label="Tutup">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <div id="lbImgWrap" class="lightbox-imgwrap"><img id="lbImg" src="" alt="" /></div>
+      </div>
+      <div class="lightbox-caption">
+        <p id="lbMeta" class="lightbox-meta"></p>
+        <h3 id="lbTitle" class="lightbox-title"></h3>
+        <p id="lbDesc" class="lightbox-desc"></p>
+      </div>
+      <div class="lightbox-nav">
+        <button type="button" id="lbPrev" class="lightbox-navbtn">← Sebelumnya</button>
+        <button type="button" id="lbNext" class="lightbox-navbtn">Selanjutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CINEMA_CONFIG = {
+      recipientName: "Sayang",
+      age: 22,
+      senderName: "Pacar Kamu",
+      whatsappNumber: "6281234567890",
+
+      // 1 VIDEO UTAMA LAYAR BIOSKOP (taruh video1.mp4 di folder yang sama, durasi maksimal 3 menit = 180 detik)
+      mainVideo: {
+        file: "video1.mp4",
+        maxDurationSeconds: 180,
+        sub: "Film Utama (Maks. 03:00) — “Momen spesial ulang tahun ke-22 untuk Sayang.”"
+      },
+
+      personalPhotos: [
+        { file: "foto pribadi/foto1.webp", label: "Scene 01", title: "Opening Shot", caption: "Senyum tenang yang selalu jadi pembuka hari terbaik." },
+        { file: "foto pribadi/foto2.webp", label: "Scene 02", title: "Close-Up Favorit", caption: "Satu bingkai yang tak pernah gagal bikin tersenyum." },
+        { file: "foto pribadi/foto3.webp", label: "Scene 03", title: "Golden Light", caption: "Hangat, manis, dan bersinar di usia baru." },
+        { file: "foto pribadi/foto4.webp", label: "Scene 04", title: "Candid Manis", caption: "Apa adanya kamu selalu lebih dari cukup." },
+        { file: "foto pribadi/foto5.webp", label: "Scene 05", title: "Season 22", caption: "Siap menyambut babak terbaik di usia ke-22." }
+      ],
+
+      togetherPhotos: [
+        { file: "FOTO MOMENT/moment1.webp", label: "Momen 01", title: "Babak Pertama", caption: "Awal cerita kita yang penuh tawa ringan." },
+        { file: "FOTO MOMENT/moment2.webp", label: "Momen 02", title: "Jalan Berdua", caption: "Adegan jalan sore yang selalu ingin diulang." },
+        { file: "FOTO MOMENT/moment3.webp", label: "Momen 03", title: "Tawa Bersama", caption: "Suara tawamu tetap jadi soundtrack favoritku." },
+        { file: "FOTO MOMENT/moment4.webp", label: "Momen 04", title: "Waktu Cepat Berlalu", caption: "Dua jam bersamamu selalu terasa seperti lima menit." },
+        { file: "FOTO MOMENT/moment5.webp", label: "Momen 05", title: "To Be Continued", caption: "Masih banyak musim indah untuk kita jalani berdua." }
+      ]
+    };
+
+    (() => {
+      const qs = (s) => document.querySelector(s);
+      const qsa = (s) => Array.from(document.querySelectorAll(s));
+      const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      qsa(".reveal").forEach((el) => io.observe(el));
+
+      // Audio & Tiket Pembuka
+      const bgMusic = qs("#bgMusic");
+      const ticketScreen = qs("#ticketScreen");
+      const musicFab = qs("#musicFab"), musicFabDot = qs("#musicFabDot"), musicFabStatus = qs("#musicFabStatus");
+      let isPlaying = false;
+
+      function syncMusic() {
+        musicFab.setAttribute("aria-pressed", String(isPlaying));
+        musicFabDot.textContent = isPlaying ? "❚❚" : "▶";
+        musicFabStatus.textContent = isPlaying ? "OST Diputar" : "OST Dijeda";
+      }
+
+      async function playMusic() {
+        try { bgMusic.volume = 0.72; await bgMusic.play(); isPlaying = true; } catch (_) { isPlaying = false; }
+        syncMusic();
+      }
+
+      qs("#enterCinemaBtn").addEventListener("click", () => {
+        playMusic();
+        ticketScreen.classList.add("is-tearing");
+        setTimeout(() => {
+          ticketScreen.classList.add("is-hidden");
+          document.body.classList.remove("lock-scroll");
+        }, 280);
+      });
+
+      musicFab.addEventListener("click", () => {
+        if (isPlaying) { bgMusic.pause(); isPlaying = false; syncMusic(); } else { playMusic(); }
+      });
+
+      // Layar Bioskop Utama: 1 Video Saja (Durasi Maksimal 3 Menit / 180 Detik)
+      const screenFrame = qs("#screenFrame");
+      const screenVideo = qs("#screenVideo");
+      const missingVideoName = qs("#missingVideoName");
+      const screenSubtitle = qs("#screenSubtitle");
+      const maxSec = CINEMA_CONFIG.mainVideo.maxDurationSeconds || 180;
+
+      missingVideoName.textContent = `${CINEMA_CONFIG.mainVideo.file} · Maks. 03:00`;
+      screenSubtitle.textContent = CINEMA_CONFIG.mainVideo.sub;
+      screenVideo.src = CINEMA_CONFIG.mainVideo.file;
+      screenVideo.load();
+
+      screenVideo.addEventListener("error", () => {
+        screenFrame.classList.add("is-missing-video");
+      });
+
+      screenVideo.addEventListener("loadeddata", () => {
+        screenFrame.classList.remove("is-missing-video");
+      });
+
+      // Batasi pemutaran maksimal 3 menit (180 detik)
+      screenVideo.addEventListener("timeupdate", () => {
+        if (screenVideo.currentTime >= maxSec) {
+          screenVideo.pause();
+          screenVideo.currentTime = maxSec;
+          screenSubtitle.textContent = "Fin — “Film selesai (03:00). Happy 22nd Birthday, Sayang!”";
+        }
+      });
+
+      screenVideo.addEventListener("seeking", () => {
+        if (screenVideo.currentTime > maxSec) {
+          screenVideo.currentTime = maxSec;
+        }
+      });
+
+      // Jika video diputar dengan suara, jeda lagu latar sementara agar tidak tabrakan
+      screenVideo.addEventListener("play", () => {
+        if (screenVideo.currentTime >= maxSec) {
+          screenVideo.currentTime = 0;
+        }
+        screenSubtitle.textContent = CINEMA_CONFIG.mainVideo.sub;
+        if (!screenVideo.muted && isPlaying) {
+          bgMusic.pause();
+          isPlaying = false;
+          syncMusic();
+        }
+      });
+
+      // Props Bioskop Interaktif
+      const propsToast = qs("#propsToast");
+      const popcornBtn = qs("#popcornBtn"), clapBtn = qs("#clapBtn"), sodaBtn = qs("#sodaBtn");
+      if (popcornBtn) {
+        popcornBtn.addEventListener("click", () => {
+          propsToast.textContent = "🍿 Popcorn karamel manis siap menemani Sayang nonton film ulang tahun ke-22!";
+        });
+      }
+      if (sodaBtn) {
+        sodaBtn.addEventListener("click", () => {
+          propsToast.textContent = "🥤 Minuman soda dingin + es batu siap di samping kursimu, VIP Sayang!";
+        });
+      }
+      if (clapBtn) {
+        clapBtn.addEventListener("click", () => {
+          clapBtn.classList.add("is-clapping");
+          setTimeout(() => clapBtn.classList.remove("is-clapping"), 240);
+          if (screenVideo.paused || screenVideo.currentTime >= maxSec) {
+            if (screenVideo.currentTime >= maxSec) screenVideo.currentTime = 0;
+            screenVideo.play().catch(() => {});
+            propsToast.textContent = "🎬 Action! Memutar film spesial ulang tahun Sayang.";
+          } else {
+            screenVideo.pause();
+            propsToast.textContent = "⏸️ Cut! Film dijeda sebentar.";
+          }
+        });
+      }
+
+      // Galeri Roll Film
+      const track = qs("#sceneTrack"), dots = qs("#sceneDots");
+      let activeList = CINEMA_CONFIG.personalPhotos;
+
+      function renderReel(tab) {
+        activeList = tab === "personal" ? CINEMA_CONFIG.personalPhotos : CINEMA_CONFIG.togetherPhotos;
+        qsa(".reel-tab").forEach((t) => {
+          const on = t.dataset.tab === tab;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", String(on));
+        });
+        track.innerHTML = ""; dots.innerHTML = ""; track.scrollLeft = 0;
+
+        activeList.forEach((item, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button"; btn.className = "scene-card";
+          btn.innerHTML = `
+            <div class="scene-photo"><img src="${esc(item.file)}" alt="${esc(item.title)}" loading="lazy" /></div>
+            <p class="scene-tag">${esc(item.label)}</p>
+            <h3 class="scene-title">${esc(item.title)}</h3>
+            <p class="scene-sub">${esc(item.caption)}</p>
+          `;
+          btn.addEventListener("click", () => openLightbox(activeList, i));
+          track.appendChild(btn);
+
+          const d = document.createElement("button");
+          d.type = "button"; d.className = `dot${i === 0 ? " is-active" : ""}`;
+          d.addEventListener("click", () => btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }));
+          dots.appendChild(d);
+        });
+      }
+
+      track.addEventListener("scroll", () => {
+        const cards = Array.from(track.children);
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let best = 0, min = Infinity;
+        cards.forEach((c, i) => {
+          const dist = Math.abs(c.offsetLeft + c.offsetWidth / 2 - center);
+          if (dist < min) { min = dist; best = i; }
+        });
+        Array.from(dots.children).forEach((d, i) => d.classList.toggle("is-active", i === best));
+      }, { passive: true });
+
+      qsa(".reel-tab").forEach((t) => t.addEventListener("click", () => renderReel(t.dataset.tab)));
+      renderReel("personal");
+
+      // Lightbox
+      const lb = qs("#lightbox"), lbImgWrap = qs("#lbImgWrap"), lbImg = qs("#lbImg");
+      const lbMeta = qs("#lbMeta"), lbTitle = qs("#lbTitle"), lbDesc = qs("#lbDesc"), lbCount = qs("#lbCount");
+      let lbList = activeList, lbIdx = 0;
+
+      function updateLb() {
+        const it = lbList[lbIdx];
+        lbImg.src = it.file; lbImg.alt = it.title;
+        lbMeta.textContent = it.label; lbTitle.textContent = it.title; lbDesc.textContent = it.caption;
+        lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
+      }
+      function openLightbox(list, idx) { lbList = list; lbIdx = idx; updateLb(); lb.classList.add("is-open"); document.body.classList.add("lock-scroll"); }
+      function closeLb() { lb.classList.remove("is-open"); document.body.classList.remove("lock-scroll"); }
+      function stepLb(delta) {
+        lbImgWrap.style.opacity = "0";
+        lbImgWrap.style.transform = `translateX(${delta > 0 ? -36 : 36}px)`;
+        setTimeout(() => {
+          lbIdx = (lbIdx + delta + lbList.length) % lbList.length;
+          updateLb();
+          lbImgWrap.classList.add("is-dragging");
+          lbImgWrap.style.transform = `translateX(${delta > 0 ? 36 : -36}px)`;
+          void lbImgWrap.offsetWidth;
+          lbImgWrap.classList.remove("is-dragging");
+          lbImgWrap.style.transform = "translateX(0)";
+          lbImgWrap.style.opacity = "1";
+        }, 160);
+      }
+
+      qs("#lbClose").addEventListener("click", closeLb);
+      qs("#lbPrev").addEventListener("click", () => stepLb(-1));
+      qs("#lbNext").addEventListener("click", () => stepLb(1));
+      lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+
+      let sx = 0;
+      lbImgWrap.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+      lbImgWrap.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 45) stepLb(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      // Wish
+      const wishForm = qs("#wishForm"), wishInput = qs("#wishInput"), wishError = qs("#wishError");
+      const wishDone = qs("#wishDone"), wishDoneQuote = qs("#wishDoneQuote"), waWishLink = qs("#waWishLink");
+      wishForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = wishInput.value.trim();
+        if (!text) { wishError.classList.add("is-visible"); wishInput.focus(); return; }
+        wishError.classList.remove("is-visible");
+        wishDoneQuote.textContent = `“${text}”`;
+        const phone = CINEMA_CONFIG.whatsappNumber.replace(/\D/g, "");
+        const msg = `Hai ${CINEMA_CONFIG.senderName}, ini wish ulang tahunku ke-${CINEMA_CONFIG.age}:\n\n"${text}"\n\n— ${CINEMA_CONFIG.recipientName}`;
+        waWishLink.href = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        wishForm.style.display = "none";
+        wishDone.classList.add("is-visible");
+      });
+      qs("#editWishBtn").addEventListener("click", () => {
+        wishDone.classList.remove("is-visible"); wishForm.style.display = "block"; wishInput.focus();
+      });
+
+      /* =======================================================================
+         ANIMASI TYPEWRITER KARTU UCAPAN
+         ======================================================================= */
+      (function initLetterTypewriter() {
+        const card = document.querySelector(".director-card");
+        if (!card) return;
+        const targets = [
+          ...card.querySelectorAll(".director-sal"),
+          ...card.querySelectorAll(".director-body p")
+        ];
+        if (!targets.length) return;
+        const closing = card.querySelector(".credits-box");
+        const texts = targets.map((el) => el.textContent.replace(/\s+/g, " ").trim());
+
+        const bar = document.createElement("div");
+        bar.className = "tw-bar";
+        bar.innerHTML = '<span class="tw-status">Menyiapkan kartu ucapan...</span><button type="button" class="tw-btn">Tampilkan Semua</button>';
+        card.appendChild(bar);
+        const statusEl = bar.querySelector(".tw-status");
+        const btnEl = bar.querySelector(".tw-btn");
+
+        let timerId = null, isTyping = false, hasStarted = false, isDone = false, pIdx = 0, cIdx = 0;
+
+        function clearTimer() { if (timerId) { clearTimeout(timerId); timerId = null; } }
+
+        function prepareBlank() {
+          clearTimer();
+          targets.forEach((el, idx) => {
+            el.classList.remove("tw-typing");
+            el.textContent = "";
+            if (idx > 0) el.classList.add("tw-pending");
+            else { el.classList.remove("tw-pending"); el.style.minHeight = "1.4em"; }
+          });
+          if (closing) { closing.classList.add("tw-closing-reveal", "tw-closing-hidden"); }
+          statusEl.textContent = "Menunggu kartu terbuka...";
+          btnEl.textContent = "Tampilkan Semua";
+        }
+
+        function finishInstant() {
+          clearTimer();
+          isTyping = false; hasStarted = true; isDone = true;
+          targets.forEach((el, idx) => {
+            el.classList.remove("tw-pending", "tw-typing");
+            el.style.minHeight = "";
+            el.textContent = texts[idx];
+          });
+          if (closing) closing.classList.remove("tw-closing-hidden");
+          statusEl.textContent = "Selesai diketik ✦";
+          btnEl.textContent = "↻ Putar Ulang Ketikan";
+        }
+
+        function step() {
+          if (!isTyping) return;
+          const el = targets[pIdx];
+          const full = texts[pIdx];
+          el.classList.remove("tw-pending");
+          el.classList.add("tw-typing");
+          if (cIdx < full.length) {
+            cIdx++;
+            el.textContent = full.slice(0, cIdx);
+            const ch = full[cIdx - 1];
+            let delay = 22;
+            if (ch === "," || ch === ";" || ch === ":") delay = 115;
+            else if (ch === "." || ch === "!" || ch === "?" || ch === "—") delay = 220;
+            timerId = setTimeout(step, delay);
+          } else {
+            el.classList.remove("tw-typing");
+            el.style.minHeight = "";
+            pIdx++; cIdx = 0;
+            if (pIdx < targets.length) {
+              timerId = setTimeout(step, 300);
+            } else {
+              isTyping = false; isDone = true;
+              if (closing) closing.classList.remove("tw-closing-hidden");
+              statusEl.textContent = "Selesai diketik ✦";
+              btnEl.textContent = "↻ Putar Ulang Ketikan";
+            }
+          }
+        }
+
+        function startTyping(forceRestart) {
+          if (!forceRestart && (isTyping || isDone)) return;
+          prepareBlank();
+          isTyping = true; hasStarted = true; isDone = false; pIdx = 0; cIdx = 0;
+          statusEl.textContent = "Mengetik ucapan...";
+          btnEl.textContent = "Tampilkan Semua";
+          step();
+        }
+
+        btnEl.addEventListener("click", () => {
+          if (isTyping || !isDone) finishInstant();
+          else startTyping(true);
+        });
+
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          finishInstant();
+          return;
+        }
+
+        prepareBlank();
+        const canStartNow = () => !document.body.classList.contains("lock-scroll");
+        const isInView = () => {
+          const r = card.getBoundingClientRect();
+          return r.top < window.innerHeight * 0.9 && r.bottom > 40;
+        };
+        const tryStart = () => { if (!hasStarted && canStartNow() && isInView()) startTyping(false); };
+
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              tryStart();
+              if (hasStarted) io.disconnect();
+            }
+          }, { threshold: 0.16 });
+          io.observe(card);
+        }
+        const bodyMo = new MutationObserver(() => {
+          tryStart();
+          if (hasStarted) bodyMo.disconnect();
+        });
+        bodyMo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+        const onScroll = () => {
+          tryStart();
+          if (hasStarted) window.removeEventListener("scroll", onScroll);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        tryStart();
+      })();
+    })();
+  </script>
+</body>
+</html>
